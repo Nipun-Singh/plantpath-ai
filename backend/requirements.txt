@@ -1,0 +1,23 @@
+# Core CrewAI packages
+crewai>=0.28.0
+crewai-tools>=0.4.0
+
+# LangChain packages - compatible versions
+langchain>=0.3.0,<0.4.0
+langchain-core>=0.3.37,<0.4.0
+langchain-community>=0.3.0,<0.4.0
+langchain-text-splitters>=0.3.9,<1.0.0
+langchain-google-genai>=2.0.0,<3.0.0
+
+# Google AI
+google-generativeai>=0.8.0
+
+# FastAPI and server
+fastapi>=0.109.0
+uvicorn>=0.27.0
+
+# Utilities
+python-dotenv>=1.0.0
+pydantic>=2.5.0
+PyYAML>=6.0.1
+requests>=2.31.0

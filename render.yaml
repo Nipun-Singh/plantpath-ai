@@ -1,0 +1,52 @@
+# ============================================================
+# 🌿 PlantPath AI — Render Deployment Configuration (Free)
+# ============================================================
+# This file defines two services:
+# 1️⃣ Backend  → FastAPI app running with Uvicorn (gunicorn worker)
+# 2️⃣ Frontend → Static HTML/JS site (plain files; no build step)
+
+
+services:
+  - type: web
+    name: plantpath-ai-backend
+    env: python
+    rootDir: backend
+    # Ensures consistent runtime across deploys
+    pythonVersion: 3.10
+    buildCommand: pip install -r requirements.txt
+    # Production-friendly start; change to uvicorn dev command if desired
+    startCommand: gunicorn -k uvicorn.workers.UvicornWorker -w 4 app.main:app --bind 0.0.0.0:$PORT
+    plan: free
+    # Optional instance settings (uncomment and tune if needed)
+    # numInstances: 1
+    # instanceType: starter
+
+    envVars:
+      - key: GEMINI_API_KEY
+        sync: false    # set via Render dashboard for security
+      - key: GEMINI_MODEL_FAST
+        value: gemini-1.5-flash
+      - key: GEMINI_MODEL_SMART
+        value: gemini-1.5-pro
+      - key: ENV
+        value: prod
+
+    # Optional health check (useful to ensure Render knows your app is healthy)
+    healthCheckPath: /health
+
+staticSites:
+  - name: plantpath-ai-frontend
+    # Serve the frontend plain HTML/JS from the `frontend` folder root.
+    rootDir: frontend
+    # Plain static site (no npm build). Leave buildCommand empty to serve files as-is.
+    buildCommand: ""
+    staticPublishPath: "."   # serve files directly from frontend/ (index.html at frontend/index.html)
+    plan: free               # explicitly use Render free static site plan
+
+    # If your frontend calls the backend, set API_BASE_URL to the backend's public URL.
+    # Update this on deploy if your backend service URL differs.
+    envVars:
+      - key: API_BASE_URL
+        value: https://plantpath-ai-backend.onrender.com
+
+

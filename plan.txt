@@ -1,0 +1,31 @@
+plantpath-ai/                        # root
+├── README.md                         # quick run + deploy steps (write short)
+├── .gitignore
+├── render.yaml                        # Render config (free) — (required)
+├── .env.example                       # required env vars (GEMINI_API_KEY, API_BASE_URL, etc.)
+├── frontend/                          # (required) minimal static frontend
+│   ├── index.html                     # UI (from earlier) — (required)
+│   ├── script.js                      # fetch POST /api/analyze, show results — (required)
+│   └── assets/
+│       └── logo.svg                   # optional
+├── backend/                           # (required) minimal FastAPI backend
+│   ├── requirements.txt               # minimal deps (fastapi, uvicorn, httpx, pydantic)
+│   ├── starter.sh                     # dev run: uvicorn app.main:app --reload
+│   ├── app/
+│   │   ├── __init__.py
+│   │   ├── main.py                    # FastAPI app, include router, CORS, startup — (required)
+│   │   ├── config.py                  # read env vars: GEMINI_API_KEY, models, CACHE_TTL — (required)
+│   │   ├── api/
+│   │   │   ├── __init__.py
+│   │   │   ├── routes.py              # POST /api/analyze, GET /health — (required)
+│   │   │   └── schemas.py             # pydantic request/response models — (required)
+│   │   ├── services/
+│   │   │   ├── gemini_client.py       # small wrapper to call Gemini (async) — (required)
+│   │   │   └── cache.py               # simple in-memory TTL cache (fallback to dict) — (recommended)
+│   │   └── crew/
+│   │       ├── __init__.py
+│   │       ├── agents.py              # minimal CrewAI agent definitions (stubs) — (required)
+│   │       └── orchestrator.py        # simple orchestration calling agents + gemini_client — (required)
+│   └── Dockerfile                     # optional for local container testing
+└── docs/
+    └── prompt-guidelines.md           # very short templates for Gemini prompts (recommended)

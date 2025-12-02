@@ -1,0 +1,85 @@
+analyze_location:
+  description: |
+    Analyze the provided geographic coordinates (latitude: {latitude}, longitude: {longitude})
+    to determine:
+    1. The specific location name (city/region/country)
+    2. USDA Hardiness Zone or equivalent climate zone
+    3. General climate classification (tropical, subtropical, temperate, etc.)
+    4. Current season based on location and date
+    5. Typical temperature ranges for this time of year
+  expected_output: |
+    A detailed location analysis including climate zone, region name, current season,
+    and temperature ranges formatted as a structured report.
+  agent: location_analyst
+
+research_climate:
+  description: |
+    Research the current climate and weather conditions for the location analyzed in the previous task.
+    Focus on:
+    1. Current seasonal conditions
+    2. Temperature ranges for the current month
+    3. Rainfall patterns and precipitation
+    4. Humidity levels
+    5. Any extreme weather risks or considerations
+    
+    Use the location information: {location_info}
+  expected_output: |
+    A comprehensive climate report with current weather patterns, seasonal characteristics,
+    and any special considerations for plant cultivation.
+  agent: climate_researcher
+
+recommend_plants:
+  description: |
+    Based on the location analysis and climate research, recommend 5-7 suitable plants
+    (vegetables, fruits, herbs, or flowers) that will thrive in this location during the current season.
+    
+    For each plant, provide:
+    1. Common and scientific name
+    2. Category (vegetable, fruit, herb, flower)
+    3. Optimal planting time
+    4. Expected harvest/bloom time
+    5. Water requirements
+    6. Sunlight needs
+    7. Soil type preferences
+    8. Spacing requirements
+    9. Brief cultivation tips
+    
+    Location: {location_info}
+    Climate: {climate_info}
+  expected_output: |
+    A detailed list of 5-7 recommended plants with complete growing information for each,
+    formatted in a clear, structured manner.
+  agent: agricultural_expert
+
+provide_local_advice:
+  description: |
+    Provide region-specific cultivation advice and tips for the recommended plants.
+    Include:
+    1. Local soil amendments or preparations
+    2. Common pests and diseases in the region
+    3. Traditional or local farming techniques
+    4. Best practices for the current season
+    5. Any cultural or regional considerations
+    
+    Location: {location_info}
+    Recommended plants: {plant_recommendations}
+  expected_output: |
+    Practical, region-specific advice for successfully growing the recommended plants,
+    including local tips and traditional knowledge.
+  agent: local_farming_advisor
+
+compile_final_report:
+  description: |
+    Compile all previous research and recommendations into a final comprehensive report.
+    Structure the report with:
+    1. Location Overview
+    2. Climate Analysis
+    3. Recommended Plants (with detailed information)
+    4. Local Cultivation Tips
+    5. Seasonal Considerations
+    
+    Ensure the report is well-organized, easy to read, and actionable.
+  expected_output: |
+    A complete, professional report in JSON format containing all plant recommendations
+    and cultivation advice, ready to be sent to the user.
+  agent: report_compiler
